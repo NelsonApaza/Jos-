@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Contacto — Zanajoe</title>
+<style>body{margin:0;font-family:Inter, system-ui;background:#ff7d19;color:#0f172a}.container{max-width:700px;margin:0 auto;padding:24px}.card{background:white;padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,0.06)}.btn{background:#f32626;color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}.small{color:#6b7280}</style></head><body><div class="container"><h1>Contacto</h1><div class="card"><form id="contactForm"><div style="display:flex;gap:8px"><input id="name" placeholder="Nombre" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee" /><input id="phone" placeholder="Tel/WhatsApp" required style="width:160px;padding:10px;border-radius:8px;border:1px solid #eee" /></div><textarea id="msg" placeholder="Tu mensaje" required style="width:100%;margin-top:8px;padding:12px;border-radius:8px;border:1px solid #eee"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn" type="submit">Enviar por WhatsApp</button></div></form></div></div>
+
+<script>
+  // Número provisto por el usuario
+  const OWNER_WHATSAPP = '+59174855952';
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const msg = document.getElementById('msg').value;
+    const text = encodeURIComponent('Mensaje desde sitio Zanajoe%0ANombre: '+name+'%0ATeléfono: '+phone+'%0AMensaje: '+msg);
+    // abrir WhatsApp web/móvil
+    const url = 'https://wa.me/'+OWNER_WHATSAPP.replace('+','')+'?text='+text;
+    window.open(url,'_blank');
+    // Nota: para recibir SMS automático necesitás un backend (Twilio u otro) — puedo darte el código si querés.
+  });
+</script>
+</body></html>

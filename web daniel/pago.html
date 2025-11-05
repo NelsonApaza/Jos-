@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Pagar — Zanajoe</title>
+<style>:root{--green:#ff3838;--muted:#6b7280;--shadow:0 8px 24px rgba(16,24,40,0.08);font-family:Inter, system-ui}body{margin:0;background:#ff7d19;color:#0f172a}.container{max-width:900px;margin:0 auto;padding:24px}.card{background:white;border-radius:12px;padding:12px;box-shadow:var(--shadow);margin-bottom:12px}.btn{background:var(--green);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}.wallet{display:flex;gap:12px;flex-direction:column}.small{color:var(--muted)}</style></head><body><div class="container"><h1>Opciones de pago</h1>
+  <div class="card">
+    <h3>Tigo Money</h3>
+    <p class="small">Envío a la cuenta Tigo Money: <strong>+591 7XX XXX XXX</strong></p>
+    <button class="btn" onclick="confirmPago('Tigo Money')">He pagado con Tigo Money</button>
+  </div>
+  <div class="card">
+    <h3>Banco / Transferencia (QR)</h3>
+    <p class="small">Escanea el QR o realiza la transferencia a: <strong>Banco Unión - Cuenta 000-000</strong></p>
+    <button class="btn" onclick="confirmPago('Transferencia')">He pagado con transferencia</button>
+  </div>
+  <div class="card">
+    <h3>Otra billetera</h3>
+    <p class="small">Instrucciones: realiza el pago y luego confirma</p>
+    <button class="btn" onclick="confirmPago('Otra')">He pagado</button>
+  </div>
+</div>
+<script>
+  // mostrar mensaje y redirigir a la pagina para marcar direccion
+  function showProcessingToast(msg){
+    const elId = 'pagotoast';
+    let t = document.getElementById(elId);
+    if(!t){ t = document.createElement('div'); t.id = elId; t.style = 'position:fixed;left:50%;transform:translateX(-50%);top:24px;background:#111;color:#fff;padding:12px 18px;border-radius:10px;z-index:9999'; document.body.appendChild(t); }
+    t.textContent = msg; t.style.display='block';
+    setTimeout(()=>{ t.style.display='none'; }, 2000);
+  }
+
+  function confirmPago(method){
+    // Mostrar mensaje animado (simulado procesando)
+    showProcessingToast('Procesando pago con '+method+'...');
+    // simular pequeña espera y redirigir
+    setTimeout(()=>{
+      // marca como pagado (simulado) y redirige a la página de dirección para seleccionar entrega
+      localStorage.setItem('zanajoe_paid','true');
+      alert('Pago registrado. Ahora por favor indica la ubicación de entrega.');
+      window.location.href = 'direccion.html';
+    }, 1200);
+  }
+</script>
+</body></html>

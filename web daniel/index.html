@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zanajoe — Inicio</title>
+  <meta name="description" content="Venta de zanahorias: Granel, Premium y Orgánico. Compra online en Bs. Envíos nacionales." />
+  <style>
+    :root{--green:#f62828;--orange:#ff7a00;--accent:#f5f7fa;--card:#ffffff;--muted:#6b7280;--glass: rgba(255,255,255,0.7);--shadow: 0 8px 24px rgba(16,24,40,0.08);font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#ff7d19 0%, #f8fff6 100%);color:#0f172a}
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.04)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem}
+    .logo{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--orange));color:white;font-weight:800}
+    nav ul{list-style:none;padding:0;display:flex;gap:20px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;padding:14px;border-radius:8px}
+    nav a:hover{color:var(--green);background:rgba(34,197,94,0.04)}
+    .cta{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--green);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn.secondary{background:transparent;border:1px solid rgba(16,24,40,0.06);color:var(--green)}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:56px 0}
+    .hero h1{font-size:2.1rem;margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .features{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{background:var(--card);padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.04);font-weight:600}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .price{font-weight:800}
+    .prices-row{display:flex;gap:8px;align-items:center}
+    .price-tag{background:linear-gradient(90deg,var(--orange),var(--green));color:white;padding:6px 8px;border-radius:8px;font-weight:700}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .cart-fixed{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--green);color:white;padding:14px 20px;border-radius:999px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(2,6,23,0.18);cursor:pointer;z-index:999}
+    .cart-fixed svg{width:20px;height:20px}
+    footer{padding:40px 0;color:var(--muted)}
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){nav ul{display:none}.grid{grid-template-columns:1fr}.container{padding:16px}.logo{width:40px;height:40px}}
+    .panel{position:fixed;right:20px;bottom:20px;width:360px;background:white;border-radius:14px;box-shadow:0 30px 60px rgba(2,6,23,0.2);overflow:hidden;transform:translateY(0);} 
+    .panel.hidden{display:none}
+    .panel .head{padding:12px 16px;border-bottom:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:space-between}
+    .panel .items{max-height:320px;overflow:auto;padding:12px}
+    .panel .footer-panel{padding:12px 16px;border-top:1px solid rgba(0,0,0,0.06);display:flex;justify-content:space-between;align-items:center}
+    .muted{color:var(--muted)}
+    .toast{position:fixed;left:50%;transform:translateX(-50%);top:24px;background:rgba(0,0,0,0.8);color:white;padding:12px 18px;border-radius:10px;display:none;z-index:9999}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">Z</div>
+        <div class="brand">Zanajoe<span style="font-weight:400;color:var(--muted);font-size:0.9rem;margin-left:8px">Zanahorias</span></div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="ubicacion.html">Ubicación</a></li>
+          <li><a href="ofertas.html">Ofertas</a></li>
+          <li><a href="compra_segura.html">Seguro</a></li>
+        </ul>
+      </nav>
+      <div class="cta">
+        <a class="btn secondary" href="productos.html">Catálogo</a>
+        <a class="btn" href="carrito.html">Carrito <span id="cartCountTop" style="background:#ff8a00;color:white;padding:4px 7px;border-radius:999px;margin-left:8px;font-weight:800">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div>
+        <h1>Las mejores zanahorias, directo del campo a tu mesa 😊</h1>
+        <p>Compra zanahorias en tres presentaciones: Granel, Premium y Orgánico. Precios en bolivianos (Bs) y envíos nacionales.</p>
+        <div class="features">
+          <div class="chip">Calidad garantizada</div>
+          <div class="chip">Envíos nacionales</div>
+          <div class="chip">Pagos seguros</div>
+        </div>
+        <div style="margin-top:18px">
+          <a class="btn" href="productos.html">VER PRODUCTO📦</a>
+          <a class="btn secondary" style="margin-left:8px" href="contacto.html">CONTACTO📞</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card" style="padding:18px;text-align:center">
+          <!-- reemplazá por tu <img src="..." /> -->
+          <img src="img/gpj2.webp" alt="zanahorias" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div>
+              <div style="font-weight:800">Oferta especial</div>
+              <div class="small">20% dto en pedidos grandes</div>
+            </div>
+            <div class="price-tag">En Bs</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Compra segura</div>
+              <div class="small">Pago en billeteras móviles o transferencia</div>
+            </div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--green)">ZAN-01</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" style="padding:20px 0">
+      <h2 style="margin:8px 0 16px">Nuestros productos</h2>
+      <div class="grid" id="productGrid">
+        <!-- Products as HTML (vos reemplazás las src) -->
+        <div class="card">
+          <img src="img/gpj3.webp" alt="Zanahoria Granel" />
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Zanahoria Granel</div>
+              <div class="small">Paquete granel - rentable para familias</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">Bs 6 / kg</div>
+              <div class="small">Caja: Bs 180</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn secondary" onclick="addToCartFromIndex('g01','kg')">Añadir 1 kg</button>
+            <button class="btn secondary" onclick="addToCartFromIndex('g01','box')">Añadir caja</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/gpj1.webp" alt="Zanahoria Premium" />
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Zanahoria Premium</div>
+              <div class="small">Selección premium sin imperfecciones</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">Bs 10 / kg</div>
+              <div class="small">Caja: Bs 300</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn secondary" onclick="addToCartFromIndex('p01','kg')">Añadir 1 kg</button>
+            <button class="btn secondary" onclick="addToCartFromIndex('p01','box')">Añadir caja</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/gpj4.webp" alt="Zanahoria Orgánica" />
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Zanahoria Orgánica</div>
+              <div class="small">Cultivo orgánico certificado</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">Bs 14 / kg</div>
+              <div class="small">Caja: Bs 420</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn secondary" onclick="addToCartFromIndex('o01','kg')">Añadir 1 kg</button>
+            <button class="btn secondary" onclick="addToCartFromIndex('o01','box')">Añadir caja</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón de carrito centrado debajo de los productos -->
+      <div style="display:flex;justify-content:center;margin-top:26px">
+        <a href="carrito.html" class="cart-fixed" id="cartFixedBtn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Carrito <span id="cartCount" style="background:#ff8a00;color:white;padding:4px 8px;border-radius:999px;font-weight:800;margin-left:8px">0</span>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:800">Zanajoe</div>
+          <div class="small">Síguenos en redes: @zanajoe</div>
+        </div>
+        <div class="small">© <span id="year"></span> Zanajoe — Todos los derechos reservados</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Procesando compra…</div>
+
+  <script>
+    // === Datos y carrito (localStorage) ===
+    // Catálogo simple (mantenlo aquí o mueve a script.js cuando separes)
+    const CATALOG = {
+      g01: {title:'Zanahoria Granel', priceKg:6, priceBox:180},
+      p01: {title:'Zanahoria Premium', priceKg:10, priceBox:300},
+      o01: {title:'Zanahoria Orgánica', priceKg:14, priceBox:420}
+    };
+
+    // carrito (array de {id, variant, price, qty, title})
+    const CART_STORAGE_KEY = 'zanajoe_cart';
+    function readCart(){ return JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||'[]'); }
+    function writeCart(c){ localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(c)); updateCartDisplays(); }
+
+    function updateCartDisplays(){
+      const cart = readCart();
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      const el = document.getElementById('cartCount'); if(el) el.textContent = count;
+      const top = document.getElementById('cartCountTop'); if(top) top.textContent = count;
+    }
+
+    // llamada desde botones en index
+    function addToCartFromIndex(id, variant){
+      const cart = readCart();
+      const prod = CATALOG[id];
+      if(!prod) return;
+      const price = variant==='kg'?prod.priceKg:prod.priceBox;
+      const existing = cart.find(x=>x.id===id && x.variant===variant);
+      if(existing) existing.qty += 1; else cart.push({id,variant,price,qty:1,title:prod.title});
+      writeCart(cart);
+      // mostrar toast y llevar al pago según tu flujo
+      showToast('Añadido al carrito — redirigiendo al pago...');
+      setTimeout(()=>{ window.location.href = 'pago.html'; }, 900);
+    }
+
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      if(!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(()=>{ t.style.display = 'none'; }, 2200);
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateCartDisplays();
+  </script>
+</body>
+</html>
